@@ -36,7 +36,7 @@ jobs:
     environment: ${{ inputs.environment }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       ########
       # BUILD
@@ -71,12 +71,12 @@ jobs:
       # DEPLOY
       ########
       - name: Azure Login
-        uses: Azure/login@v2
+        uses: Azure/login@v3
         with:
           creds: '{"clientId":"${{ secrets.ARM_CLIENT_ID }}","clientSecret":"${{ secrets.ARM_CLIENT_SECRET }}","subscriptionId":"${{ secrets.ARM_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.ARM_TENANT_ID }}"}'
 
       - name: Azure Subscription
-        uses: azure/CLI@v2
+        uses: azure/CLI@v3
         with:
           inlineScript: |
             az account show --query name
@@ -122,15 +122,15 @@ jobs:
   #     - deploy
 
   #   steps:
-  #     - uses: actions/checkout@v4
+  #     - uses: actions/checkout@v6
 
   #     - name: Azure Login
-  #       uses: Azure/login@v2
+  #       uses: Azure/login@v3
   #       with:
   #         creds: '{"clientId":"${{ secrets.ARM_CLIENT_ID }}","clientSecret":"${{ secrets.ARM_CLIENT_SECRET }}","subscriptionId":"${{ secrets.ARM_SUBSCRIPTION_ID }}","tenantId":"${{ secrets.ARM_TENANT_ID }}"}'
 
   #     - name: Azure Subscription
-  #       uses: azure/CLI@v2
+  #       uses: azure/CLI@v3
   #       with:
   #         inlineScript: |
   #           az account show --query name
